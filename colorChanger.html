@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Switcher</title>
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body{
+        text-align: center;
+    }
+    h1{
+      margin-top: 30%;
+    }
+    .d-flex{
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      
+
+    }
+    .d{
+      width: 100px;
+      height: 100px;
+      background-color: red;
+      cursor: pointer;
+      box-shadow: 10px 10px 10px 15px rgb(238, 184, 184);
+      border: 2px solid black;
+    }
+    h2{
+      margin-top: 30px;
+    }
+    .u{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    li{
+      list-style: none;
+      padding: 20px;
+      background-color: aqua;
+      border-radius: 30px 10px 20px 10px;
+      color:black;
+      cursor: pointer;
+
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <ul class="u">
+        <li>Home</li>
+        <li>Courses</li>
+        <li>About</li>
+        <li>Contact Us</li>
+      </ul>
+    </nav>
+  </header>
+  <h1>Color Schema Switcher</h1>
+  <div class="d-flex">
+    <div id="1" class="d" style="background-color: grey;"></div>
+    <div id="2" class="d" style="background-color: aqua;"></div>
+    <div id="3" class="d" style="background-color: blueviolet;"></div>
+    <div id="4" class="d" style="background-color: yellow;"></div>
+  </div>
+  <h2>Try clicking on one of the colors above to change the background color of this page!</h2>
+  <script>
+   let one = document.getElementById("1")
+   let two = document.getElementById("2");
+   let three = document.getElementById("3");
+   let four = document.getElementById("4");
+
+   one.addEventListener("click",(e)=>{
+    console.log(e);
+      document.body.style.backgroundColor="grey";
+   })
+   two.addEventListener("click",()=>{
+    document.body.style.backgroundColor="aqua";
+   })
+   three.addEventListener("click",()=>{
+    document.body.style.backgroundColor="blueviolet"
+   })
+   four.addEventListener("click",()=>{
+    document.body.style.backgroundColor = "yellow";
+   })
+  </script>
+</body>
+</html>

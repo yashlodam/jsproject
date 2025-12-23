@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bmi Calculator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: gray;
+        text-align: center;
+      }
+      h1 {
+        margin-top: 30%;
+      }
+      .b {
+        width: 120px;
+        height: 50px;
+        border-radius: 50px;
+        border: none;
+        font-size: 17px;
+        margin-bottom: 20px;
+        cursor: pointer;
+      }
+      .s input {
+        height: 25px;
+        border-radius: 10px;
+        border: none;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>BMI Calculator</h1>
+    <br /><br />
+    <span class="s">
+      Height in CM: <input id="1" type="text" /><br /><br />
+      Weight in KG: <input id="2" type="text" /> </span
+    ><br /><br /><br />
+    <button class="b">Calculate</button>
+    <button class="r" style="height: 50px; width: 100px; border-radius: 20px; border: none; cursor: pointer;">Reset</button>
+    <div id="result"></div>  
+    <h3>BMI Weight Guide</h3>
+    <br />
+    <p>Under Weight = Less than 18.6</p>
+    <br />
+    <p>Normal Range = 18.6 and 24.9</p>
+    <br />
+    <p>Overweight = Greater than 24.9</p>
+    <script>
+      let cm = document.getElementById("1");
+      let kg = document.getElementById("2");
+      let btn = document.querySelector(".b");
+      let resultBox = document.getElementById("result");
+      let reset = document.querySelector(".r");
+
+      btn.addEventListener("click", () => {
+        let height = Number(cm.value); // get the value
+        let weight = Number(kg.value); // get the valu
+        let f = (weight / Math.pow(height, 2)) * 10000;
+        let p = document.createElement("p");
+        p.innerText = f.toFixed(3);
+        resultBox.appendChild(p);
+      });
+      reset.addEventListener("click",()=>{
+         cm.value="";
+         kg.value="";
+         resultBox.innerHTML=""
+      })
+
+
+    </script>
+  </body>
+</html>

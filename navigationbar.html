@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hamburger Menu | Code Mentor</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+      }
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        background: #4c6bcf;
+      }
+      nav {
+        padding: 10px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #004274;
+        position: relative;
+        height: 70px;
+      }
+      .logo {
+        color: #fff;
+      }
+      nav ul {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+      }
+      nav ul li {
+        list-style-type: none;
+      }
+      nav ul li a {
+        text-decoration: none;
+        color: #fff;
+      }
+
+      .menu-icon {
+        display: none;
+      }
+      .menu-icon i {
+        color: #fff;
+        font-size: 30px;
+        cursor: pointer;
+      }
+
+      #menuList {
+        transition: max-height 0.3s ease-in-out;
+      }
+
+      @media (max-width: 600px) {
+        nav ul {
+          position: absolute;
+          top: 70px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          background: #a470e0;
+          overflow: hidden;
+        }
+        nav ul li a{
+            padding: 10px 20px;
+
+        }
+
+        .menu-icon {
+          display: block;
+        }
+
+        .p-1 {
+          transition: margin-top 0.3s ease-in-out;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">
+        <h1>Logo</h1>
+      </div>
+
+      <ul id="menuList">
+        <li><a href="">Home</a></li>
+        <li><a href="">About</a></li>
+        <li><a href="">Services</a></li>
+        <li><a href="">Product</a></li>
+        <li><a href="">Contact</a></li>
+      </ul>
+
+      <div class="menu-icon">
+        <!-- Only ONE icon -->
+        <i id="menuIcon" class="fa-solid fa-list" onclick="toggleMenu()"></i>
+      </div>
+    </nav>
+
+    <main>
+      <div class="p-1">
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatem,
+          animi sint! Odit fugiat.
+        </p>
+      </div>
+    </main>
+
+    <script>
+      let menuList = document.querySelector("#menuList");
+      let p = document.querySelector(".p-1");
+      let menuIcon = document.querySelector("#menuIcon");
+
+      menuList.style.maxHeight = "0px";
+      p.style.marginTop = "0px";
+
+      function toggleMenu() {
+        if (menuList.style.maxHeight === "0px") {
+          menuList.style.maxHeight = "300px";
+          p.style.marginTop = "300px";
+
+          // hamburger → cross
+          menuIcon.classList.remove("fa-list");
+          menuIcon.classList.add("fa-xmark");
+        } else {
+          menuList.style.maxHeight = "0px";
+          p.style.marginTop = "0px";
+
+          // cross → hamburger
+          menuIcon.classList.remove("fa-xmark");
+          menuIcon.classList.add("fa-list");
+        }
+      }
+    </script>
+  </body>
+</html>

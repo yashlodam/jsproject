@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: greenyellow;
+            position: relative;
+        }
+        .form{
+            position: absolute;
+            top:380px;
+            width: 400px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, .3);
+            background-color: yellow;
+            border-radius: 10px;
+        }
+        .input{
+            width: 100%;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            border: none;
+            font-size: 20px;
+            font-family: cursive;
+        }
+        .input::placeholder{
+            color: lightgray;
+        }
+        .list{
+            padding: 0;
+            margin: 0;
+        }
+        .list li{
+            list-style-type: none;
+            padding: 20px;
+            font-family: cursive;
+            border-top: dotted;
+            border-color: darkgray;
+            position: relative;
+        }
+        .list li .fa-trash-can{
+            color: red;
+            position: absolute;
+            right: 10px;
+            top: 50px;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+        .list li .fa-square-check{
+            color: green;
+            position: absolute;
+            right: 50px;
+            top: 50px;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+        .checked{
+            color: darkgray;
+            text-decoration: line-through;
+        }
+        .checked .fa-square-check{
+            color: darkgray;
+
+        }
+        .title{
+            margin-top: 18rem;
+            font-size: 3.3rem;
+        }
+    </style>
+</head>
+<body>
+     <h1 class="title">Todo App</h1>
+    <form action="#" class="form">
+        
+        <input type="text" class="input" placeholder="Enter your task"
+        autocomplete="off">
+        <ul class="list">
+            <!-- <li>Buy Milk <i class="fa-solid fa-square-check"></i> <i class="fa-solid fa-trash-can"></i></li>
+             <li class="checked">Call David <i class="fa-solid fa-square-check"></i> <i class="fa-solid fa-trash-can"></i></li> -->
+
+        </ul>
+    </form>
+    <script>
+        const fromEl = document.querySelector(".form");
+        const inpuEl = document.querySelector(".input");
+        const ulEl = document.querySelector(".list")
+
+        let list = JSON.parse(localStorage.getItem("list"));
+        list.forEach((curr)=>{
+            todoList(curr);
+        })
+        fromEl.addEventListener("submit",(e)=>{
+            e.preventDefault();
+            todoList();
+        })
+        function todoList(task){
+            let newTask = inpuEl.value;
+            if(task){
+                newTask = task.name;
+            }
+            const liEl = document.createElement("li");
+            if(task && task.checked){
+                liEl.classList.add("checked");
+            }
+            liEl.innerText = newTask;
+            ulEl.appendChild(liEl);
+            inpuEl.value="";
+            const checkBtnEl = document.createElement("div");
+            checkBtnEl.innerHTML = `<i class="fa-solid fa-square-check"></i>`;
+            liEl.appendChild(checkBtnEl);
+            const trashEl = document.createElement("div");
+            trashEl.innerHTML = `<i class="fa-solid fa-trash-can"></i>`
+            liEl.appendChild(trashEl);
+            checkBtnEl.addEventListener("click",()=>{
+                liEl.classList.toggle("checked");
+                updateLC();
+            
+            })
+            trashEl.addEventListener("click",()=>{
+                liEl.remove();
+            })
+            updateLC();
+            
+
+        }
+        function updateLC(){
+            const liEls = document.querySelectorAll("li");
+             list = [];
+            liEls.forEach((liEls)=>{
+                list.push({
+                    name:liEls.innerText,
+                    checked:liEls.classList.contains("checked")
+                });
+            })
+            localStorage.setItem("list",JSON.stringify(list))
+        }
+        
+    </script>
+</body>
+</html>

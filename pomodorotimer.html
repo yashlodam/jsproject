@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        .container{
+            margin-top: 20rem;
+            text-align: center;
+            font-family: sans-serif;
+            
+            width: 70vw;
+            height: 40vh;
+        }
+        .title{
+            font-size: 50px;
+            padding: 30px;
+        }
+        .timer{
+            font-size: 50px;
+        }
+        .button-wrapper{
+            
+            width: 70%;
+            margin: 50px auto;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .button-wrapper button{
+            height: 40px;
+            width: 70px;
+            font-size: 20px;
+            background-color: rgb(49, 77, 77);
+            color: white;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        #start{
+            background-color: green;
+            
+        }
+        #stop{
+            background-color: red;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Pomodoro Timer</h1>
+        <p class="timer" id="timer">25:00</p>
+        <div class="button-wrapper">
+            <button id="start">Start</button>
+            <button id="stop">Stop</button>
+            <button id="reset">Reset</button>
+        </div>
+    </div>
+    <script>
+        const start = document.querySelector("#start");
+        const stop = document.querySelector("#stop");
+        const reset = document.querySelector("#reset");
+        const timer = document.querySelector("#timer");
+        let interval;
+        let timeLeft = 1500;
+
+        function updateTimer(){
+            let minutes = Math.floor(timeLeft/60);
+            let seconds = timeLeft%60;
+            let formattedTime = `${minutes.toString().padStart(2,"0")}:${seconds.toString().padStart(2,"0")}`;
+            timer.innerHTML = formattedTime;
+        }
+        function startTimer(){
+            timeLeft = 1500;
+            interval = setInterval(()=>{
+                timeLeft--;
+                updateTimer();
+                if(timeLeft==0){
+                    clearInterval(interval)
+                    alert("Time's up!");
+                    timeLeft = 1500;
+                }
+            },1000);
+        }
+        function stopTimer(){
+            clearInterval(interval);
+        }
+        function resetTimer(){
+            clearInterval(interval);
+            timeLeft = 1500;
+            updateTimer();
+        }
+
+        start.addEventListener("click",()=>{
+            startTimer();
+        })
+        stop.addEventListener("click",()=>{
+            stopTimer();
+        })
+        reset.addEventListener("click",()=>{
+            resetTimer();
+        })
+    </script>
+</body>
+</html>

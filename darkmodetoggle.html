@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toggle Mode</title>
+    <style>
+        body{
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            transition: 0.4s ;
+        }
+        .input{
+            visibility: hidden;
+        }
+       .label{
+        position: absolute;
+        width: 80px;
+        height: 40px;
+        background-color: lightgray;
+        border-radius: 20px;
+        cursor: pointer;
+       } 
+       .circle{
+        width: 34px;
+        background-color: #fff;
+        height: 34px;
+        border-radius: 50%;
+        top: 3px;
+        position: absolute;
+        left: 3px;
+        animation: toggleOff 0.4s linear forwards;
+
+       }
+       .input:checked + .label{
+        background-color: salmon;
+        
+       }
+       .input:checked + .label .circle{
+        animation: toggleOn 0.4s linear forwards ;
+        background-color: black;
+       }
+       @keyframes toggleOn {
+          0%{
+            transform: translate((0));
+          }
+          100%{
+            transform: translate(40px);
+          }
+        }
+
+          @keyframes toggleOff {
+          0%{
+            transform: translate((40px));
+          }
+          100%{
+            transform: translate(0);
+          }
+
+       }
+    </style>
+</head>
+<body>
+    <input type="checkbox" id="dark-mode" class="input">
+    <label for="dark-mode" class="label">
+        <div class="circle"></div>
+    </label>
+    <script>
+        const inputEl = document.querySelector(".input");
+        const body = document.querySelector("body");
+        inputEl.checked = JSON.parse(localStorage.getItem("mode"));
+        updateBody();
+        function updateBody(){
+            if(inputEl.checked){
+                body.style.backgroundColor="pink";
+            }else{
+                body.style.backgroundColor= "white";
+            }
+        }
+        inputEl.addEventListener("input",()=>{
+            updateBody();
+            updateLocalStorage();
+        })
+
+        function updateLocalStorage(){
+            localStorage.setItem("mode",JSON.stringify(inputEl.checked))
+        }
+    </script>
+</body>
+</html>
